@@ -1,0 +1,12 @@
+SECRET_KEY = '****'
+
+DEBUG = True
+
+BD_ENGINE=django.db.backends.postgresql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_NAME=drgiovani_api
+DB_USER=postgres
+DB_PASS=root
+APP_URL=127.0.0.1
+CSRF_URL=https://127.0.0.1
