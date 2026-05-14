@@ -53,9 +53,8 @@ class CreateUserSerializer(NestedCreateMixin, NestedUpdateMixin, serializers.Mod
         profile_types = validated_data.pop('profile_type', None)
         password = validated_data.pop('password') 
         user = CustomUser.objects.create(**validated_data)
-        user.set_password(password)  
-        user.save()  
-        user.profile_type.set(profile_types)  
+        user.set_password(password)
+        user.save()
 
         if profile_types:
             user.profile_type.set(profile_types)

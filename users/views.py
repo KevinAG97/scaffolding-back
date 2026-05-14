@@ -4,7 +4,6 @@ from .serializers import *
 from rest_framework.viewsets import GenericViewSet, mixins
 from rest_framework_extensions.mixins import NestedViewSetMixin
 from users.decorators import tag_all_views
-from django.contrib.auth.hashers import make_password
 from django.http import QueryDict
 from rest_framework import status
 from rest_framework.response import Response
@@ -38,25 +37,7 @@ class UserViewSet(NestedViewSetMixin, mixins.RetrieveModelMixin, mixins.ListMode
             exists_email = CustomUser.objects.filter(email=email).exists()
             if exists_email:
                 return Response({'error': 'E-mail já cadastrado.'}, status=status.HTTP_409_CONFLICT)
-            
-        serializer = self.get_serializer(data=request.data)
-        if serializer.is_valid():
-            mutable_request_data = request.data.copy()
-            mutable_request_data['password'] = make_password(serializer.validated_data['password'])
-            
-            serializer = self.get_serializer(data=mutable_request_data)
-            if serializer.is_valid(raise_exception=True):
-                self.perform_create(serializer)
-                headers = self.get_success_headers(serializer.data)
-                return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
-            
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
-    def update(self, request, *args, **kwargs):
-        password = request.data.get('password')
-        if password:
-            request.data['password'] = make_password(password)
-        return super(UserViewSet, self).update(request, *args, **kwargs)
+        return super().create(request, *args, **kwargs)
     
 @tag_all_views('Tipos De Usuários')
 class ProfileTypeViewSet(NestedViewSetMixin, mixins.RetrieveModelMixin, mixins.ListModelMixin, mixins.CreateModelMixin, mixins.UpdateModelMixin, mixins.DestroyModelMixin, GenericViewSet):
