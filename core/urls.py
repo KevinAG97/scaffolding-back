@@ -40,7 +40,7 @@ class NestedDefaultRouter(NestedRouterMixin, DefaultRouter):
         self.trailing_slash = '/?'
 
 ROUTER = NestedDefaultRouter()
-ROUTER.register('users', UserViewSet, basename='users')peguei esse projeto de scaffolding do Beck, é um projeto meu do Github 
+ROUTER.register('users', UserViewSet, basename='users')
 
 urlpatterns = [
     path('api/v1/users/create/', UserViewSet.as_view({'post': 'create'}), name='user-create'),
